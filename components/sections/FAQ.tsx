@@ -1,23 +1,24 @@
-﻿import type { FAQItem } from "../../data/sales-page";
-import { CTAButton } from "../cta/CTAButton";
-import { Eyebrow } from "../sales-page/Eyebrow";
-import { Section } from "../sales-page/Section";
+﻿import type { FAQItem } from "@/data/sales-page";
+import { salesPageData } from "@/data/sales-page";
+import { CTAButton } from "@/components/cta/CTAButton";
+import { Eyebrow } from "@/components/sales-page/Eyebrow";
+import { SalesSection } from "@/components/sales-page/SalesSection";
 
 type FAQProps = {
-  items: FAQItem[];
+  items?: FAQItem[];
   title?: string;
   eyebrow?: string;
   showCTA?: boolean;
 };
 
 export function FAQ({
-  items,
+  items = salesPageData.faqs,
   eyebrow = "Questions",
   title = "Frequently Asked Questions",
   showCTA = true,
 }: FAQProps) {
   return (
-    <Section narrow>
+    <SalesSection narrow>
       <Eyebrow>{eyebrow}</Eyebrow>
 
       <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-5xl">
@@ -49,6 +50,6 @@ export function FAQ({
           </CTAButton>
         </div>
       )}
-    </Section>
+    </SalesSection>
   );
 }
